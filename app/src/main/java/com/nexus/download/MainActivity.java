@@ -5,6 +5,10 @@ import android.app.*;
 import android.content.*;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Build;
+import android.view.WindowInsets;
+import android.view.WindowManager;
+import android.view.inputmethod.InputMethodManager;
 import android.webkit.*;
 import android.widget.Toast;
 import org.json.JSONObject;
@@ -12,27 +16,31 @@ import org.json.JSONObject;
 public class MainActivity extends Activity {
     private WebView web;
     private String pending="";
+    private boolean pageReady=false;
     @Override @SuppressLint("SetJavaScriptEnabled") public void onCreate(Bundle b){
         super.onCreate(b);
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         getWindow().setStatusBarColor(0xff09090d);getWindow().setNavigationBarColor(0xff09090d);
         web=new WebView(this);web.setBackgroundColor(0xff09090d);
         WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setBlockNetworkLoads(true);s.setJavaScriptCanOpenWindowsAutomatically(false);s.setSupportMultipleWindows(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         web.setWebViewClient(new WebViewClient(){
             @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return true;}
-            @Override public void onPageFinished(WebView v,String url){deliverShared();}
+            @Override public void onPageFinished(WebView v,String url){pageReady=true;deliverShared();}
         });
         web.addJavascriptInterface(new Bridge(),"NexusNative");
-        setContentView(web);accept(getIntent());web.loadUrl("file:///android_asset/index.html");
+        setContentView(web);
+        if(Build.VERSION.SDK_INT>=30){web.setOnApplyWindowInsetsListener((v,insets)->{boolean shown=insets.isVisible(WindowInsets.Type.ime());if(pageReady&&web!=null)web.evaluateJavascript("window.nexusKeyboard&&window.nexusKeyboard("+shown+")",null);return v.onApplyWindowInsets(insets);});}
+        accept(getIntent());web.loadUrl("file:///android_asset/index.html");
     }
     private void accept(Intent i){if(i!=null&&Intent.ACTION_SEND.equals(i.getAction())){String t=i.getStringExtra(Intent.EXTRA_TEXT);if(t!=null)pending=t.substring(0,Math.min(2048,t.length()));}}
     @Override protected void onNewIntent(Intent i){super.onNewIntent(i);setIntent(i);accept(i);deliverShared();}
-    private void deliverShared(){if(web!=null&&!pending.isEmpty()){String p=pending;pending="";web.evaluateJavascript("window.receiveText("+JSONObject.quote(p)+")",null);}}
+    private void deliverShared(){if(web!=null&&pageReady&&!pending.isEmpty()){String p=pending;pending="";web.evaluateJavascript("window.receiveText("+JSONObject.quote(p)+")",null);}}
     private void notifyUser(String t){Toast.makeText(this,t,Toast.LENGTH_SHORT).show();}
     private final class Bridge {
         @JavascriptInterface public String status(){return Engine.I.snapshot();}
         @JavascriptInterface public String results(){return Engine.I.results;}
         @JavascriptInterface public String files(){return Engine.I.history(MainActivity.this).toString();}
-        @JavascriptInterface public boolean search(String q){return Engine.I.search(MainActivity.this,q);}
+        @JavascriptInterface public boolean search(String q){runOnUiThread(()->{if(web!=null)((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(web.getWindowToken(),0);});return Engine.I.search(MainActivity.this,q);}
         @JavascriptInterface public boolean start(String url,String fmt,String q,String title,String id,boolean authorized){return Engine.I.start(MainActivity.this,url,fmt,q,title,id,authorized);}
         @JavascriptInterface public boolean cancel(){return Engine.I.cancel();}
         @JavascriptInterface public void paste(){runOnUiThread(()->{try{android.content.ClipboardManager m=(android.content.ClipboardManager)getSystemService(CLIPBOARD_SERVICE);if(m.hasPrimaryClip()){CharSequence v=m.getPrimaryClip().getItemAt(0).coerceToText(MainActivity.this);web.evaluateJavascript("window.receiveText("+JSONObject.quote(v.toString().substring(0,Math.min(2048,v.length())))+")",null);}else notifyUser("Área de transferência vazia.");}catch(Exception e){notifyUser("Não foi possível colar.");}});}

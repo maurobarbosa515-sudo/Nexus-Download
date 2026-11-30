@@ -21,9 +21,14 @@ jobs:
         run: |
           SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           "$SDK/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Test MP3 artwork embedding
+        run: |
+          mkdir -p /tmp/nexus-artwork-test
+          javac -d /tmp/nexus-artwork-test app/src/main/java/com/nexus/download/Mp3Artwork.java ci/ArtworkSmoke.java
+          java -cp /tmp/nexus-artwork-test com.nexus.download.ArtworkSmoke
       - run: gradle --no-daemon :app:assembleDebug :app:lintDebug
-      - run: cp app/build/outputs/apk/debug/app-debug.apk Nexus-Download-1.1.2.apk
+      - run: cp app/build/outputs/apk/debug/app-debug.apk Nexus-Download-1.1.3.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Nexus-Download-1.1.2
-          path: Nexus-Download-1.1.2.apk
+          name: Nexus-Download-1.1.3
+          path: Nexus-Download-1.1.3.apk

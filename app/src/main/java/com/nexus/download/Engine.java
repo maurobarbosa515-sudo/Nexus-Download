@@ -111,9 +111,15 @@ final class Engine {
                     mm.setDataSource(f.getAbsolutePath());String d=mm.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);if(d!=null)duration=Long.parseLong(d)/1000;
                     if(cover.isEmpty()){byte[] art=mm.getEmbeddedPicture();Bitmap b=art==null?(!audio?mm.getFrameAtTime(0):null):BitmapFactory.decodeByteArray(art,0,art.length);if(b!=null)cover=encode(b);}
                 }catch(Exception ignored){}
+                boolean coverEmbedded=true;
+                if(fmt.equals("MP3")&&!cover.isEmpty()){
+                    status="Incorporando capa…";
+                    try{Mp3Artwork.embed(f,title,Base64.decode(cover,Base64.DEFAULT));}
+                    catch(Exception ex){coverEmbedded=false;android.util.Log.w("Nexus","Não foi possível incorporar a capa",ex);}
+                }
                 Uri uri=save(ctx,f,fmt);
                 try{record(ctx,f.getName(),uri,fmt,title,cover,duration,f.length(),q);}catch(Exception e){android.util.Log.e("Nexus","Histórico indisponível",e);}
-                progress=100;eta=-1;status="Download concluído";phase="done";
+                progress=100;eta=-1;status=coverEmbedded?"Download concluído":"Download concluído (capa disponível apenas no Nexus)";phase="done";
             }catch(Exception e){android.util.Log.e("Nexus","Download falhou",e);phase=cancelRequested?"cancelled":"error";status=cancelRequested?"Download cancelado":"Não foi possível baixar. Confira a conexão, a disponibilidade do conteúdo e tente novamente.";progress=-1;eta=-1;}
             finally{processId="";File[] tmp=dir.listFiles();if(tmp!=null)for(File f:tmp)f.delete();dir.delete();busy=false;}
         });return true;
@@ -121,10 +127,10 @@ final class Engine {
     boolean cancel(){
         if(!busy||phase.equals("saving"))return false;
         cancelRequested=true;status="Cancelando…";
-        String id=processId;if(!id.isEmpty())new Thread(()->{try{YoutubeDL.getInstance().destroyProcessById(id);}catch(Exception ignored){}},"nexus-cancel").start();return true;
+        String id=processId;if(!id.isEmpty())new Thread(()->{try{for(int i=0;i<10&&cancelRequested&&id.equals(processId);i++){if(YoutubeDL.getInstance().destroyProcessById(id))break;Thread.sleep(100);}}catch(Exception ignored){}},"nexus-cancel").start();return true;
     }
     private static String encode(Bitmap b){
-        int w=b.getWidth(),h=b.getHeight();float scale=Math.min(1f,200f/Math.max(w,h));
+        int w=b.getWidth(),h=b.getHeight();float scale=Math.min(1f,320f/Math.max(w,h));
         Bitmap small=Bitmap.createScaledBitmap(b,Math.max(1,Math.round(w*scale)),Math.max(1,Math.round(h*scale)),true);
         ByteArrayOutputStream out=new ByteArrayOutputStream();small.compress(Bitmap.CompressFormat.JPEG,75,out);
         if(small!=b)small.recycle();b.recycle();return Base64.encodeToString(out.toByteArray(),Base64.NO_WRAP);
@@ -133,7 +139,7 @@ final class Engine {
         HttpsURLConnection conn=null;
         try{
             if(!id.matches("[A-Za-z0-9_-]{11}"))return "";
-            conn=(HttpsURLConnection)new URL("https://i.ytimg.com/vi/"+id+"/mqdefault.jpg").openConnection();
+            conn=(HttpsURLConnection)new URL("https://i.ytimg.com/vi/"+id+"/hqdefault.jpg").openConnection();
             conn.setConnectTimeout(4000);conn.setReadTimeout(4000);conn.setInstanceFollowRedirects(false);
             if(conn.getResponseCode()!=200)return "";
             ByteArrayOutputStream out=new ByteArrayOutputStream();try(InputStream in=conn.getInputStream()){byte[] b=new byte[8192];int n;while((n=in.read(b))!=-1){if(out.size()+n>524288)return "";out.write(b,0,n);}}
@@ -159,5 +165,5 @@ final class Engine {
         JSONObject o=file(c,uri);if(o==null)return false;
         try{c.getContentResolver().delete(Uri.parse(uri),null,null);JSONArray a=history(c),b=new JSONArray();for(int i=0;i<a.length();i++){JSONObject x=a.optJSONObject(i);if(x!=null&&!uri.equals(x.optString("uri")))b.put(x);}c.getSharedPreferences("nexus",0).edit().putString("files",b.toString()).apply();return true;}catch(Exception e){return false;}
     }
-    String snapshot(){JSONObject o=new JSONObject();try{o.put("busy",busy);o.put("phase",phase);o.put("status",status);o.put("title",title);o.put("format",format);o.put("quality",quality);o.put("cover",cover);o.put("progress",progress);o.put("eta",eta);}catch(JSONException ignored){}return o.toString();}
+    String snapshot(){JSONObject o=new JSONObject();try{o.put("busy",busy);o.put("phase",phase);o.put("status",status);o.put("title",title);o.put("format",format);o.put("quality",quality);o.put("cover",cover);o.put("progress",progress);o.put("eta",eta);o.put("query",query);}catch(JSONException ignored){}return o.toString();}
 }

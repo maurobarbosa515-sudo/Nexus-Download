@@ -41,7 +41,7 @@ final class Engine {
                 if (!initialized) { YoutubeDL.getInstance().init(ctx); FFmpeg.getInstance().init(ctx); initialized = true; }
                 if (!updated) {
                     status = "Verificando motor de download…";
-                    try { YoutubeDL.getInstance().updateYoutubeDL(ctx, YoutubeDL.UpdateChannel.STABLE); updated = true; }
+                    try { YoutubeDL.getInstance().updateYoutubeDL(ctx, YoutubeDL.UpdateChannel._STABLE); updated = true; }
                     catch (Exception ex) { android.util.Log.w("Nexus", "Atualização indisponível", ex); }
                 }
                 status = "Conectando…";
@@ -51,7 +51,7 @@ final class Engine {
                 req.addOption("-o", new File(dir, "%(title).120s-%(id)s.%(ext)s").getAbsolutePath());
                 if (audio) { req.addOption("-x"); req.addOption("--audio-format", "mp3"); req.addOption("--audio-quality", "192K"); }
                 else { String h = "[height<=" + quality + "]"; req.addOption("-f", "bv*[ext=mp4]" + h + "+ba[ext=m4a]/b[ext=mp4]" + h + "/b" + h); req.addOption("--merge-output-format", "mp4"); req.addOption("--recode-video", "mp4"); }
-                YoutubeDL.getInstance().execute(req, (p, eta, line) -> {
+                YoutubeDL.getInstance().execute(req, UUID.randomUUID().toString(), (p, eta, line) -> {
                     if (p >= 0) progress = Math.min(99, Math.max(progress, p.intValue()));
                     status = progress >= 99 ? "Finalizando arquivo…" : "Baixando… " + progress + "%";
                     return Unit.INSTANCE;

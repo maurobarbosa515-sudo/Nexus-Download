@@ -2,6 +2,9 @@ name: Compilar Nexus Download
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'release/**'
+      - '.github/workflows/publish.yml'
   workflow_dispatch:
 permissions:
   contents: read

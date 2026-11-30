@@ -1,0 +1,5 @@
+{
+  "version": "1.1.3",
+  "run_id": 46507513350,
+  "notes": "## Nexus Download 1.1.3\n- Links diretos para seleção de formato.\n- Capa incorporada ao MP3 (ID3v2.3).\n- Menu inferior ocultado durante a digitação.\n- Botões com profundidade e animações de toque.\n- Seletor de formatos sem reabertura ao escolher.\n\nCompilação e Android Lint aprovados; teste automatizado de incorporação da capa aprovado. Versão experimental, assinada para testes (debug). A compatibilidade com players externos ainda depende de teste no aparelho. Use apenas para conteúdos cujo download seja autorizado. Android 10 ou superior, 64 bits (ARM64/x86_64)."
+}

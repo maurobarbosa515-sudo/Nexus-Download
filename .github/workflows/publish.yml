@@ -1,0 +1,47 @@
+name: Publicar APK oficial
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'release/request.json'
+      - '.github/workflows/publish.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: nexus-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar e publicar APK aprovado
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION=$(jq -er .version release/request.json)
+          RUN=$(jq -er .run_id release/request.json)
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          TAG="v$VERSION"
+          gh run view "$RUN" --json conclusion,headBranch,headSha,name > /tmp/run.json
+          jq -e '.conclusion == "success" and .headBranch == "main" and .name == "Compilar Nexus Download"' /tmp/run.json
+          SHA=$(jq -er .headSha /tmp/run.json)
+          mkdir -p /tmp/nexus-apk
+          gh run download "$RUN" --name "Nexus-Download-$VERSION" --dir /tmp/nexus-apk
+          APK="/tmp/nexus-apk/Nexus-Download-$VERSION.apk"
+          test -s "$APK"
+          unzip -tq "$APK"
+          cp "$APK" /tmp/nexus-apk/Nexus-Download.apk
+          (cd /tmp/nexus-apk && sha256sum Nexus-Download.apk > SHA256.txt)
+          jq -er .notes release/request.json > /tmp/release-notes.txt
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "A versão já existe; não será sobrescrita."
+            exit 0
+          fi
+          gh release create "$TAG" /tmp/nexus-apk/Nexus-Download.apk /tmp/nexus-apk/SHA256.txt --target "$SHA" --title "Nexus Download $VERSION" --notes-file /tmp/release-notes.txt --latest

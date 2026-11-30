@@ -1,19 +1,370 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10111a"><title>Nexus Download | Preview</title><style>
-*{box-sizing:border-box} :root{color-scheme:dark;--bg:#10111a;--surface:#191b29;--raised:#222538;--text:#f6f5ff;--muted:#a9acc1;--accent:#a99aff;--on:#161129;--line:#303348;--track:#353650;--glow:#7961d329} [data-theme=light]{color-scheme:light;--bg:#f3f2fa;--surface:#fff;--raised:#e9e6f5;--text:#201b35;--muted:#625d76;--accent:#5d45bb;--on:#fff;--line:#ddd9ed;--track:#dad5eb;--glow:#8870d31c} *{-webkit-tap-highlight-color:transparent} body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif} button,input,select{font:inherit;color:inherit} button{border:0;cursor:pointer;min-height:46px;background:var(--raised);border-radius:15px;transition:transform .15s,background .2s} button:active{transform:scale(.97)} button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px} button:disabled{opacity:.55;cursor:not-allowed} svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0} .app{max-width:520px;min-height:100dvh;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px calc(110px + env(safe-area-inset-bottom));position:relative} header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px} .brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#b9a8ff,#7c64e5);color:#171229;box-shadow:0 7px 22px #795ed533}.logo svg{width:28px;height:28px;stroke-width:2.4}.brand b{font-size:19px;letter-spacing:2px;line-height:1.2;display:block}.brand small{font-size:10px;letter-spacing:2.5px;color:var(--muted)}.iconbtn{width:46px;display:grid;place-items:center}.eyebrow{font-size:11px;letter-spacing:1.6px;font-weight:750;color:var(--accent);display:flex;gap:8px;align-items:center}.eyebrow:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}h1{font-size:clamp(30px,8vw,40px);line-height:1.08;letter-spacing:-1.6px;margin:10px 0}h2{font-size:19px;letter-spacing:-.35px;margin:0}p{margin:6px 0;color:var(--muted)}.hero{padding:22px;border:1px solid var(--line);border-radius:26px;background:radial-gradient(ellipse at 100% 0,var(--glow),transparent 75%),var(--surface);margin-bottom:16px}.card{padding:18px;border:1px solid var(--line);border-radius:23px;background:var(--surface);margin:12px 0}.fieldlabel{display:block;font-weight:650;margin-bottom:9px}.inputrow{display:flex;gap:8px}.inputrow input{width:0;flex:1;min-width:0;border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--bg);font-size:14px}.inputrow button{width:48px;flex-shrink:0;display:grid;place-items:center}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 0 10px}.formatgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.format{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:15px;border:1px solid transparent;gap:5px;min-height:108px}.format svg{color:var(--muted);margin-bottom:4px}.format b{font-size:17px}.format small{color:var(--muted)}.format[aria-pressed=true],.chip[aria-pressed=true]{border:1px solid var(--accent);background:var(--glow)}.format[aria-pressed=true] svg,.chip[aria-pressed=true]{color:var(--accent)}.chips{display:flex;gap:8px}.chip{flex:1;padding:10px;border:1px solid transparent;white-space:nowrap}.primary{background:var(--accent);color:var(--on);font-weight:750;width:100%;height:54px;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:18px}.fine{font-size:12px;color:var(--muted);margin:12px 0 0}.demo{display:flex;align-items:flex-start;gap:10px;margin:16px 2px;font-size:12px;color:var(--muted)}.demo svg{width:18px;height:18px}.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,520px);display:flex;gap:4px;padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);z-index:5}.nav button{flex:1;background:transparent;color:var(--muted);display:flex;align-items:center;flex-direction:column;padding:9px 2px 6px;font-size:11px;gap:4px;border-radius:17px}.nav button[aria-current=page]{color:var(--accent);background:var(--glow)}.page{animation:appear .22s ease-out}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.subhead{margin:0 0 20px}.subhead h1{font-size:32px}.jobtop{display:flex;align-items:center;gap:12px}.tile{width:50px;height:50px;display:grid;place-items:center;border-radius:15px;background:var(--glow);color:var(--accent);flex-shrink:0}.jobtext{flex:1;min-width:0}.jobtext b{display:block;overflow-wrap:anywhere}.jobtext small{color:var(--muted);font-size:12px}.track{height:7px;border-radius:9px;background:var(--track);overflow:hidden;margin:16px 0 8px}.fill{height:100%;background:var(--accent);border-radius:9px;transition:width .3s linear}.jobfoot{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;margin-top:14px}.actions button{flex:1;padding:8px}.empty{text-align:center;padding:28px 16px}.empty .tile{margin:0 auto 14px}.empty b{display:block;font-size:17px}.setting{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.setting:last-child{border:0}.setting div{flex:1}.setting small{display:block;color:var(--muted)}.setting select{background:var(--raised);border:1px solid var(--line);padding:10px;border-radius:12px;min-height:44px}.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 36px);padding:12px 16px;border-radius:15px;background:var(--text);color:var(--bg);box-shadow:0 8px 28px #0003;z-index:10;font-size:13px}.hidden,[hidden]{display:none!important} @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><div class="app"><header><div class="brand"><div class="logo"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg></div><div><b>NEXUS</b><small>DOWNLOAD</small></div></div><button class="iconbtn" data-go="settings" aria-label="Configurações"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></button></header><main id="main"></main><nav class="nav" aria-label="Navegação principal"><button data-go="home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg>Início</button><button data-go="activity"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Atividade</button><button data-go="files"><svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v12H3z"/></svg>Arquivos</button></nav></div><div id="toast" class="toast" role="status" hidden></div>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090e">
+<title>Nexus Download Preview</title>
+<style>
+:root{
+  --bg:#09090e;
+  --bg2:#0f1017;
+  --panel:#12131c;
+  --panel2:#181926;
+  --panel3:#1d1f30;
+  --line:#282a3c;
+  --text:#f4f5fb;
+  --muted:#9da0b2;
+  --soft:#777b91;
+  --accent:#9e8cff;
+  --accent2:#7668ef;
+  --accent3:#5f53d4;
+  --success:#52d59a;
+  --danger:#ff6d8d;
+  --shadow:0 12px 30px rgba(0,0,0,.34);
+  --radius:24px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;
+  color:var(--text);
+  font:500 15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(92,66,238,.24), transparent 30%),
+    radial-gradient(circle at 85% 18%, rgba(40,135,255,.16), transparent 24%),
+    radial-gradient(circle at 30% 85%, rgba(118,104,239,.14), transparent 28%),
+    linear-gradient(180deg,var(--bg),var(--bg2));
+  overflow:hidden;
+}
+.bg{
+  position:fixed;inset:-30%;pointer-events:none;z-index:0;filter:blur(50px);opacity:.9;
+}
+.blob{position:absolute;border-radius:999px;mix-blend-mode:screen;animation:float 16s ease-in-out infinite}
+.b1{width:320px;height:320px;background:rgba(92,66,238,.24);left:5%;top:10%}
+.b2{width:260px;height:260px;background:rgba(30,107,255,.17);right:3%;top:16%;animation-duration:18s}
+.b3{width:320px;height:320px;background:rgba(137,87,255,.13);left:25%;bottom:2%;animation-duration:22s}
+.b4{width:220px;height:220px;background:rgba(126,255,221,.08);right:8%;bottom:10%;animation-duration:20s}
+@keyframes float{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  25%{transform:translate3d(30px,-26px,0) scale(1.06)}
+  50%{transform:translate3d(-20px,28px,0) scale(.96)}
+  75%{transform:translate3d(18px,12px,0) scale(1.04)}
+}
+.app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;max-width:500px;margin:0 auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 14px;padding-top:calc(18px + env(safe-area-inset-top));gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,rgba(159,141,255,.18),rgba(84,73,190,.22));display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),var(--shadow)}
+.logo svg{width:22px;height:22px;stroke:#b7a9ff;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.brand b{display:block;font-size:18px;line-height:1}
+.brand small{display:block;color:var(--soft);margin-top:4px;letter-spacing:.18em;font-size:11px}
+.tools{display:flex;align-items:center;gap:10px}
+.iconbtn{width:42px;height:42px;border:none;border-radius:14px;background:rgba(255,255,255,.04);color:var(--text);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.iconbtn svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.viewport{flex:1;position:relative;overflow:hidden}
+.screen{position:absolute;inset:0;overflow:auto;padding:0 18px 120px;opacity:0;transform:translateX(18px);pointer-events:none;transition:opacity .26s ease,transform .26s ease}
+.screen.active{opacity:1;transform:none;pointer-events:auto}
+.screen::-webkit-scrollbar{width:0;height:0}
+.hero{padding:4px 2px 12px}
+.hero h1{font-size:44px;line-height:.96;letter-spacing:-.04em;margin:6px 0 12px}
+.hero p{margin:0;color:var(--muted);font-size:18px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.04);color:#d3cdf8;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.eyebrow .dot{width:8px;height:8px;border-radius:999px;background:var(--accent);box-shadow:0 0 14px rgba(158,140,255,.75)}
+.card{background:linear-gradient(180deg,rgba(20,21,31,.95),rgba(16,17,25,.94));border:1px solid rgba(255,255,255,.06);box-shadow:var(--shadow);border-radius:30px;padding:18px;margin-top:16px;backdrop-filter:blur(10px)}
+.label{font-size:14px;color:var(--muted);font-weight:700;margin:0 0 10px}
+.field{display:flex;align-items:center;gap:10px}
+.input{flex:1;height:58px;border-radius:20px;border:1px solid rgba(255,255,255,.07);background:#0e0f16;color:var(--text);padding:0 18px;font-size:17px;outline:none}
+.input::placeholder{color:#6d7085}
+.inputbtn{width:58px;height:58px;border:none;border-radius:20px;background:rgba(255,255,255,.05);display:grid;place-items:center;color:#f0effb}
+.secTitle{font-size:18px;font-weight:800;margin:20px 0 12px}
+.formatRow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.formatCard{border-radius:24px;padding:18px 16px;background:rgba(255,255,255,.05);border:1px solid transparent;min-height:136px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+.formatCard.active{background:rgba(158,140,255,.12);border-color:rgba(169,154,255,.82);box-shadow:inset 0 0 0 1px rgba(255,255,255,.03)}
+.formatCard .icon{width:46px;height:46px;border-radius:15px;background:rgba(255,255,255,.04);display:grid;place-items:center;color:#b1a2ff}
+.formatCard .icon svg{width:24px;height:24px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.formatCard strong{font-size:24px;display:block;margin-top:10px}
+.formatCard span{color:var(--muted);font-size:14px}
+.chips{display:flex;gap:10px;overflow:auto;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:none;border-radius:18px;background:rgba(255,255,255,.05);color:var(--text);padding:14px 18px;min-width:96px;font-size:15px;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.chip.active{background:rgba(158,140,255,.14);color:#bfafff;box-shadow:inset 0 0 0 1px rgba(169,154,255,.82)}
+.mainCta,.ghostBtn,.dangerBtn{width:100%;border:none;border-radius:22px;height:62px;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px}
+.mainCta{background:linear-gradient(180deg,#ad9dff,#9a88fb);color:#171129;box-shadow:0 10px 25px rgba(128,105,255,.26)}
+.ghostBtn{background:rgba(255,255,255,.05);color:var(--text)}
+.dangerBtn{background:rgba(255,109,141,.12);color:#ff9fb5}
+.mainCta svg,.ghostBtn svg,.dangerBtn svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.note{margin-top:14px;color:var(--soft);font-size:13px}
+.sectionHead{display:flex;align-items:center;justify-content:space-between;margin:6px 0 10px}
+.sectionHead h2{font-size:16px;margin:0;color:var(--text)}
+.list{display:flex;flex-direction:column;gap:12px}
+.fileItem{display:grid;grid-template-columns:74px 1fr auto;gap:14px;align-items:center;padding:8px 0}
+.thumb{width:74px;height:74px;border-radius:18px;background:linear-gradient(160deg,#2a2d45,#161722);display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.thumb.video1{background:linear-gradient(160deg,#253744,#182428)}
+.thumb.video2{background:linear-gradient(160deg,#4d2c29,#1d1420)}
+.thumb.music1{background:linear-gradient(160deg,#3b2747,#1c2038)}
+.thumb.music2{background:linear-gradient(160deg,#594f2a,#241d1a)}
+.thumb svg{width:28px;height:28px;stroke:#ddd;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.fileText h3{font-size:16px;line-height:1.2;margin:0 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.meta .pill{display:inline-flex;align-items:center;gap:5px}
+.moreBtn{width:34px;height:34px;border:none;background:transparent;color:var(--soft)}
+.moreBtn svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.filterBar{display:flex;gap:10px;align-items:center;margin:6px 0 8px}
+.headline{font-size:18px;font-weight:800;margin:0}
+.inlineTools{display:flex;gap:6px}
+.sheetBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.56);backdrop-filter:blur(4px);z-index:18;opacity:0;pointer-events:none;transition:.24s}
+.sheetBackdrop.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:19;background:linear-gradient(180deg,#14141c,#0e0f14);border-top-left-radius:30px;border-top-right-radius:30px;padding:10px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -20px 50px rgba(0,0,0,.45);transform:translateY(110%);transition:transform .28s ease;max-width:500px;margin:0 auto}
+.sheet.show{transform:translateY(0)}
+.handle{width:52px;height:5px;border-radius:999px;background:rgba(255,255,255,.18);margin:6px auto 16px}
+.sheetTitle{font-size:18px;font-weight:900;margin:0 0 18px}
+.sheetSection{color:var(--soft);font-size:14px;margin:18px 0 10px}
+.option{display:grid;grid-template-columns:28px 1fr auto 26px;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.option:last-child{border-bottom:none}
+.option .radio{width:24px;height:24px;border-radius:999px;border:2px solid rgba(255,255,255,.2);display:grid;place-items:center}
+.option.selected .radio{border-color:#ad9dff}
+.option.selected .radio::after{content:"";width:10px;height:10px;border-radius:999px;background:#ad9dff}
+.optIcon{width:28px;height:28px;display:grid;place-items:center;color:#d7d9e6}
+.optIcon svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.optTitle{font-size:17px;font-weight:700;margin-bottom:4px}
+.optDesc{color:var(--muted);font-size:14px;line-height:1.32}
+.optSize{color:#c5c7d7;font-size:14px;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;min-height:22px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.08);font-size:12px;color:#f1f1f5;margin-left:8px}
+.rowBetween{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pageTitleBar{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.pageTitleBar h1{font-size:20px;margin:0;font-weight:900}
+.backBtn{width:42px;height:42px;border:none;border-radius:14px;background:rgba(255,255,255,.05);display:grid;place-items:center;color:var(--text)}
+.backBtn svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.settingsList{display:flex;flex-direction:column;gap:12px}
+.setting{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.setting:last-child{border-bottom:none}
+.setting b{display:block;font-size:16px;margin-bottom:4px}
+.setting span{display:block;color:var(--muted);font-size:14px}
+.switch{position:relative;width:52px;height:32px;background:#2b2d3f;border-radius:999px;border:1px solid rgba(255,255,255,.05)}
+.switch::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:999px;background:#fff;transition:.2s}
+.switch.on{background:linear-gradient(180deg,#a796ff,#8373f5)}
+.switch.on::after{left:24px;background:#171129}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:10;width:min(464px,calc(100% - 24px));background:rgba(13,14,20,.92);border:1px solid rgba(255,255,255,.06);box-shadow:0 12px 40px rgba(0,0,0,.4);border-radius:28px;padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;backdrop-filter:blur(16px)}
+.nav button{height:68px;border:none;border-radius:22px;background:transparent;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:700}
+.nav button.active{background:rgba(158,140,255,.16);color:#b9a9ff}
+.nav button svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:112px;z-index:25;background:rgba(10,11,16,.95);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px 18px;color:#f5f5fb;font-size:14px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.22s;max-width:calc(100% - 32px)}
+.toast.show{opacity:1}
+.hidden{display:none!important}
+@media (max-width:380px){
+  .hero h1{font-size:38px}
+  .formatCard strong{font-size:21px}
+  .card{padding:16px;border-radius:26px}
+}
+</style>
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 19v2h16v-2"/></svg>
+      </div>
+      <div><b>NEXUS</b><small>DOWNLOAD</small></div>
+    </div>
+    <div class="tools">
+      <button class="iconbtn" id="searchBtn" aria-label="Pesquisar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="iconbtn" id="settingsBtn" aria-label="Configurações"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></button>
+    </div>
+  </div>
+
+  <div class="viewport">
+    <section class="screen active" id="screen-home">
+      <div class="hero">
+        <div class="eyebrow"><span class="dot"></span> Preview dinâmico</div>
+        <h1>Sua mídia.<br>Do seu jeito.</h1>
+        <p>Interface viva, menus organizados e foco total na experiência.</p>
+      </div>
+
+      <div class="card">
+        <div class="label">Cole ou pesquise seu conteúdo</div>
+        <div class="field">
+          <input class="input" id="urlInput" placeholder="Pesquise ou cole o conteúdo" value="">
+          <button class="inputbtn" id="pasteBtn" aria-label="Colar"><svg viewBox="0 0 24 24"><rect x="7" y="5" width="10" height="14" rx="2"/><path d="M9 3h6v4H9z"/></svg></button>
+        </div>
+
+        <div class="secTitle">Formato</div>
+        <div class="formatRow" id="formatRow">
+          <button class="formatCard active" data-format="MP3">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3zm11-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3z"/></svg></div>
+            <div><strong>MP3</strong><span>Somente áudio</span></div>
+          </button>
+          <button class="formatCard" data-format="MP4">
+            <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg></div>
+            <div><strong>MP4</strong><span>Vídeo e áudio</span></div>
+          </button>
+        </div>
+
+        <div class="secTitle">Qualidade</div>
+        <div class="chips" id="qualityChips"></div>
+
+        <button class="mainCta" id="openSheetBtn"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 19v2h16v-2"/></svg>Baixar</button>
+        <button class="ghostBtn" id="exampleBtn">Usar exemplo</button>
+        <div class="note">Preview visual. Interface em desenvolvimento com animações e menus simulados.</div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-library">
+      <div class="sectionHead">
+        <h2 class="headline">Baixado</h2>
+        <div class="inlineTools">
+          <button class="iconbtn" aria-label="Filtrar"><svg viewBox="0 0 24 24"><path d="M4 5h16l-6 7v5l-4 2v-7z"/></svg></button>
+          <button class="iconbtn" aria-label="Apagar"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m-9 0 1 13h8l1-13"/></svg></button>
+          <button class="iconbtn" aria-label="Pesquisar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+        </div>
+      </div>
+      <div class="card" style="padding-top:10px">
+        <div class="list" id="downloadsList"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-settings">
+      <div class="sectionHead"><h2 class="headline">Configurações</h2></div>
+      <div class="card">
+        <div class="settingsList">
+          <div class="setting"><div><b>Fundo dinâmico</b><span>Animação viva ao fundo do app</span></div><button class="switch on" id="bgSwitch" aria-label="Alternar fundo dinâmico"></button></div>
+          <div class="setting"><div><b>Modo escuro</b><span>Tema preto como padrão do Nexus</span></div><button class="switch on" aria-label="Modo escuro"></button></div>
+          <div class="setting"><div><b>Animações suaves</b><span>Transições mais fluidas nos menus</span></div><button class="switch on" aria-label="Animações"></button></div>
+          <div class="setting"><div><b>Baixados organizados</b><span>Separação visual de áudio e vídeo</span></div><button class="switch on" aria-label="Organização"></button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-formats">
+      <div class="pageTitleBar">
+        <button class="backBtn" id="backFormats"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <h1>Mais formatos</h1>
+      </div>
+      <div class="card" style="padding-top:8px">
+        <div class="sheetSection">Música</div>
+        <div id="formats-audio"></div>
+        <div class="sheetSection">Vídeo</div>
+        <div id="formats-video"></div>
+        <button class="mainCta" id="confirmFormatPage">Baixar</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="nav">
+    <button class="active" data-screen="home"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 21v-7h6v7"/></svg><span>Baixar</span></button>
+    <button data-screen="library"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg><span>Reproduzir</span></button>
+    <button data-screen="settings"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><span>Configurações</span></button>
+  </div>
+</div>
+
+<div class="sheetBackdrop" id="sheetBackdrop"></div>
+<div class="sheet" id="formatSheet">
+  <div class="handle"></div>
+  <div class="sheetTitle">Baixar vídeo como</div>
+  <div class="sheetSection">Música</div>
+  <div id="quickAudio"></div>
+  <div class="sheetSection">Vídeo</div>
+  <div id="quickVideo"></div>
+  <div class="option" id="moreFormatsTrigger" style="cursor:pointer;border-top:1px solid rgba(255,255,255,.05);margin-top:6px">
+    <div></div>
+    <div>
+      <div class="optTitle">Mais formatos</div>
+      <div class="optDesc">Todas as opções</div>
+    </div>
+    <div class="optSize" style="color:#8d8fa3">Todos</div>
+    <div class="optIcon"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></div>
+  </div>
+  <button class="mainCta" id="confirmSheet">Baixar</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-"use strict";
-const icons={audio:'<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3zm11-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3z"/></svg>',video:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg>',download:'<svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>',clipboard:'<svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M9 13h6m-6 4h4"/></svg>',info:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v.1"/></svg>',folder:'<svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v12H3z"/></svg>'};
-const main=document.querySelector('#main'),toastEl=document.querySelector('#toast');let timer,format='MP3',quality='192 kbps',draft='',filter='all',page='home';const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};const store=(key,val)=>{try{localStorage.setItem(key,JSON.stringify(val))}catch{}};let jobs=read('nexus-preview-jobs-v1',[]);if(!Array.isArray(jobs))jobs=[];jobs=jobs.filter(j=>j&&typeof j.id==='string'&&['MP3','MP4'].includes(j.format)&&Number.isFinite(j.progress)&&['running','paused','done'].includes(j.state));let theme=read('nexus-preview-theme','dark');document.documentElement.dataset.theme=theme==='light'?'light':'dark';
-const save=()=>store('nexus-preview-jobs-v1',jobs);const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function toast(msg){toastEl.textContent=msg;toastEl.hidden=false;clearTimeout(timer);timer=setTimeout(()=>toastEl.hidden=true,2600)}function title(t,s){return '<div class="subhead"><h1>'+t+'</h1><p>'+s+'</p></div>'}
-function navigate(p,push=true){if(!['home','activity','files','settings'].includes(p))p='home';page=p;if(push&&location.hash!=='#'+p)history.pushState(null,'','#'+p);render();window.scrollTo(0,0)}window.addEventListener('popstate',()=>navigate(location.hash.slice(1),false));
-function render(){document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===page?'page':'false'));main.className='page';if(page==='home')home();if(page==='activity')activity();if(page==='files')files();if(page==='settings')settings();}
-function home(){main.innerHTML='<section class="hero"><div class="eyebrow">PREVIEW 1.1.0</div><h1>Sua mídia.<br>Do seu jeito.</h1><p>Áudio e vídeo, em um só lugar.</p></section><section class="card"><label for="url" class="fieldlabel">Link do conteúdo</label><div class="inputrow"><input id="url" type="url" inputmode="url" placeholder="Cole o link do YouTube" autocomplete="off" value="'+safe(draft)+'"><button data-action="paste" aria-label="Colar link">'+icons.clipboard+'</button></div><div class="sectionhead"><h2>Formato</h2></div><div class="formatgrid">'+['MP3','MP4'].map(f=>'<button class="format" data-format="'+f+'" aria-pressed="'+(format===f)+'">'+icons[f==='MP3'?'audio':'video']+'<b>'+f+'</b><small>'+(f==='MP3'?'Somente áudio':'Vídeo e áudio')+'</small></button>').join('')+'</div><div class="sectionhead"><h2>Qualidade</h2></div><div class="chips">'+(format==='MP3'?['128 kbps','192 kbps','320 kbps']:['480p','720p','1080p']).map(q=>'<button class="chip" data-quality="'+q+'" aria-pressed="'+(q===quality)+'">'+q+'</button>').join('')+'</div><button class="primary" data-action="start">'+icons.download+' Simular download</button><button style="width:100%;margin-top:9px" data-action="example">Usar exemplo</button></section><div class="demo">'+icons.info+'<span>Ambiente de desenvolvimento. Os downloads e arquivos são simulados; nenhum conteúdo real é baixado.</span></div>';document.querySelector('#url').addEventListener('input',e=>draft=e.target.value)}
-function activity(){const active=jobs.filter(j=>j.state!=='done');main.innerHTML=title('Atividade','Acompanhe os downloads de demonstração.')+(active.length?active.map(j=>'<section class="card"><div class="jobtop"><div class="tile">'+icons[j.format==='MP3'?'audio':'video']+'</div><div class="jobtext"><b>Arquivo de demonstração</b><small>'+j.format+' · '+safe(j.quality)+'</small></div></div><div class="track" role="progressbar" aria-label="Progresso simulado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+j.progress+'"><div class="fill" style="width:'+Math.max(0,Math.min(100,j.progress))+'%"></div></div><div class="jobfoot"><span>'+(j.state==='paused'?'Pausado':j.progress>85?'Finalizando…':'Baixando…')+'</span><b>'+Math.round(j.progress)+'%</b></div><div class="actions"><button data-job="'+safe(j.id)+'" data-action="pause">'+(j.state==='paused'?'Continuar':'Pausar')+'</button><button data-job="'+safe(j.id)+'" data-action="cancel">Cancelar</button></div></section>').join(''):'<section class="card empty"><div class="tile">'+icons.download+'</div><b>Nenhum download ativo</b><p>Comece um novo teste na tela inicial.</p><button class="primary" data-go="home">Novo download</button></section>')+'<div class="demo">'+icons.info+'Progresso simulado para testar a experiência visual.</div>'}
-function files(){const done=jobs.filter(j=>j.state==='done'&&(filter==='all'||j.format===filter));main.innerHTML=title('Meus arquivos','Seus arquivos de demonstração.')+'<div class="chips">'+[['all','Todos'],['MP3','Áudio'],['MP4','Vídeo']].map(([v,l])=>'<button class="chip" data-filter="'+v+'" aria-pressed="'+(filter===v)+'">'+l+'</button>').join('')+'</div>'+(done.length?done.slice().reverse().map(j=>'<section class="card"><div class="jobtop"><div class="tile">'+icons[j.format==='MP3'?'audio':'video']+'</div><div class="jobtext"><b>Exemplo.'+j.format.toLowerCase()+'</b><small>'+safe(j.quality)+' · Simulado</small></div></div><div class="actions"><button data-action="open">Abrir</button><button data-job="'+safe(j.id)+'" data-action="delete">Excluir</button></div></section>').join(''):'<section class="card empty"><div class="tile">'+icons.folder+'</div><b>Nada por aqui ainda</b><p>Os downloads concluídos aparecem aqui.</p></section>')}
-function settings(){main.innerHTML=title('Configurações','Personalize sua experiência.')+'<section class="card"><h2>Aparência</h2><div class="setting"><div><b>Tema</b><small>Altere as cores da interface</small></div><select id="theme" aria-label="Tema"><option value="dark">Escuro</option><option value="light">Claro</option></select></div></section><section class="card"><h2>Ambiente de teste</h2><div class="setting"><div><b>Nexus Download</b><small>1.1.0 · Preview web</small></div></div><div class="setting"><div><b>Motor de download</b><small>Simulado nesta versão</small></div></div><button data-action="reset" style="width:100%;margin-top:14px">Limpar dados de teste</button></section><button class="primary" data-go="home">Voltar ao início</button>';const sel=document.querySelector('#theme');sel.value=document.documentElement.dataset.theme;sel.onchange=()=>{document.documentElement.dataset.theme=sel.value;store('nexus-preview-theme',sel.value)}}
-function valid(s){try{let u=new URL(s);return u.protocol==='https:'&&(u.hostname==='youtu.be'||u.hostname==='youtube.com'||u.hostname.endsWith('.youtube.com'))&&!u.username&&!u.password}catch{return false}}
-document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go){navigate(b.dataset.go);return}if(b.dataset.format){format=b.dataset.format;quality=format==='MP3'?'192 kbps':'1080p';render();return}if(b.dataset.quality){quality=b.dataset.quality;render();return}if(b.dataset.filter){filter=b.dataset.filter;render();return}const action=b.dataset.action,j=jobs.find(x=>x.id===b.dataset.job);if(action==='paste'){try{draft=await navigator.clipboard.readText();render()}catch{toast('Toque no campo e cole o link manualmente.')}}if(action==='example'){draft='https://youtu.be/exemplo';render()}if(action==='start'){if(!valid(draft)){toast('Cole um link HTTPS do YouTube ou use o exemplo.');return}if(jobs.filter(x=>x.state!=='done').length>=5){toast('Limite de cinco testes ativos.');return}jobs.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),format,quality,progress:0,state:'running'});save();draft='';navigate('activity')}if(action==='pause'&&j){j.state=j.state==='paused'?'running':'paused';save();render()}if((action==='cancel'||action==='delete')&&j){jobs=jobs.filter(x=>x.id!==j.id);save();render();toast(action==='cancel'?'Teste cancelado.':'Exemplo excluído.')}if(action==='open')toast('Arquivo simulado. A reprodução real será testada no APK.');if(action==='reset'&&confirm('Limpar todos os downloads de demonstração?')){jobs=[];save();toast('Dados de teste limpos.');render()}});
-setInterval(()=>{let changed=false,completed=false;jobs.forEach(j=>{if(j.state==='running'){j.progress=Math.min(100,j.progress+4);changed=true;if(j.progress===100){j.state='done';completed=true}}});if(changed){save();if(page==='activity'||page==='files')render();if(completed)toast('Download simulado concluído.')}},900);navigate(location.hash.slice(1),false);
-</script></body></html>
+const state={screen:'home',format:'MP3',quality:'192 kbps',dynamicBg:true};
+const icons={
+  audio:'<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3zm11-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3z"/></svg>',
+  video:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg>'
+};
+const quickOptions={
+  MP3:[
+    {id:'m4a128',type:'audio',title:'Rápido',desc:'M4A (128K), ideal para celular',size:'957,1 KB'},
+    {id:'mp3classic',type:'audio',title:'MP3 clássico',desc:'MP3 (160K), compatível com caixa de som, celular, carro e relógio',size:'1,0 MB'}
+  ],
+  MP4:[
+    {id:'m4a128',type:'audio',title:'Rápido',desc:'M4A (128K), ideal para celular',size:'957,1 KB'},
+    {id:'mp3classic',type:'audio',title:'MP3 clássico',desc:'MP3 (160K), compatível com caixa de som, celular, carro e relógio',size:'1,0 MB'},
+    {id:'v360',type:'video',title:'Rápido (360p)',desc:'Qualidade normal para reprodução rápida',size:'4,7 MB'},
+    {id:'v720',type:'video',title:'Alta qualidade (720p)',desc:'Visual claro e reprodução rápida',size:'17,5 MB'}
+  ]
+};
+const allAudio=[
+  {id:'m4a128',type:'audio',title:'Rápido',desc:'M4A (128K), ideal para celular',size:'957,1 KB'},
+  {id:'mp370',type:'audio',title:'MP3 clássico (70K)',desc:'Compatível com caixas de som Bluetooth, celulares, som automotivo, smartwatches etc',size:'519,8 KB',tag:'Baixa'},
+  {id:'mp3128',type:'audio',title:'MP3 clássico (128K)',desc:'Compatível com caixas de som Bluetooth, celulares, som automotivo, smartwatches etc',size:'957,1 KB'},
+  {id:'mp3160',type:'audio',title:'MP3 clássico',desc:'MP3 (160K), compatível com caixa de som Bluetooth, celular, carro, relógio etc.',size:'1,0 MB'},
+  {id:'mp3320',type:'audio',title:'MP3 clássico (320K)',desc:'Compatível com caixas de som Bluetooth, celulares, som automotivo, smartwatches etc',size:'2,1 MB',tag:'Lento'}
+];
+const allVideo=[
+  {id:'v144',type:'video',title:'Rápido (144p)',desc:'Baixa qualidade de vídeo',size:'1,7 MB',tag:'Baixa'},
+  {id:'v240',type:'video',title:'Rápido (240p)',desc:'Baixa qualidade para reprodução rápida',size:'2,7 MB'},
+  {id:'v360',type:'video',title:'Rápido (360p)',desc:'Qualidade normal para reprodução rápida',size:'4,7 MB'},
+  {id:'v480',type:'video',title:'Rápido (480p)',desc:'Qualidade normal de reprodução',size:'6,5 MB'},
+  {id:'v720',type:'video',title:'Alta qualidade (720p)',desc:'Visual claro e reprodução rápida',size:'17,5 MB'},
+  {id:'v1080',type:'video',title:'Alta qualidade (1080p)',desc:'Mais nitidez para assistir em tela maior',size:'29,4 MB',tag:'HD'}
+];
+const downloads=[
+  {type:'video',title:'Tem base não um trem desse kkkkkkk___humor_copadom...sil(MP4)',time:'00:59',size:'3,6 MB',class:'video1'},
+  {type:'audio',title:'hino-da-cbe',time:'03:03',size:'4,4 MB',class:'music1'},
+  {type:'video',title:'😀😅 _viral _susto _casal _casal _trends(MP4)',time:'00:14',size:'2,0 MB',class:'video2'},
+  {type:'audio',title:'Vai pra casa do diabo kkk',time:'00:25',size:'1,2 MB',class:'music2'},
+  {type:'video',title:'Carlo Ancelotti Seleção Brasileira • É DA SELEÇÃO BRASILEIRA ...(720P_HD)',time:'02:11',size:'29,4 MB',class:'video1'},
+  {type:'video',title:'CRIEI O PLANO PERFEITO PRO HEXA_ 🏆 (720P_HD)',time:'01:03',size:'12,2 MB',class:'video2'}
+];
+let selectedSheetId='m4a128';
+let selectedFullId='m4a128';
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const toast=(msg)=>{const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(window._toast);window._toast=setTimeout(()=>t.classList.remove('show'),2200)};
+const chipSets={MP3:['128 kbps','192 kbps','320 kbps'],MP4:['360p','720p','1080p']};
+function renderQualityChips(){const wrap=$('#qualityChips');wrap.innerHTML='';chipSets[state.format].forEach(v=>{const b=document.createElement('button');b.className='chip'+(state.quality===v?' active':'');b.textContent=v;b.onclick=()=>{state.quality=v;renderQualityChips()};wrap.appendChild(b)});}
+function renderFormats(){
+  $$('#formatRow .formatCard').forEach(card=>card.classList.toggle('active',card.dataset.format===state.format));
+  renderQualityChips();
+}
+function screen(name){state.screen=name;$$('.screen').forEach(s=>s.classList.toggle('active',s.id===`screen-${name}`));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===name));}
+function optionHTML(opt, selected){return `<div class="option ${selected?'selected':''}" data-option="${opt.id}"><div class="optIcon">${opt.type==='audio'?icons.audio:icons.video}</div><div><div class="rowBetween"><div class="optTitle">${opt.title}${opt.tag?` <span class="tag">${opt.tag}</span>`:''}</div></div><div class="optDesc">${opt.desc}</div></div><div class="optSize">${opt.size}</div><div class="radio"></div></div>`}
+function renderSheet(){
+  const q=quickOptions[state.format];
+  $('#quickAudio').innerHTML=q.filter(o=>o.type==='audio').map(o=>optionHTML(o,selectedSheetId===o.id)).join('');
+  $('#quickVideo').innerHTML=q.filter(o=>o.type==='video').map(o=>optionHTML(o,selectedSheetId===o.id)).join('');
+}
+function renderFullFormats(){
+  $('#formats-audio').innerHTML=allAudio.map(o=>optionHTML(o,selectedFullId===o.id)).join('');
+  $('#formats-video').innerHTML=allVideo.map(o=>optionHTML(o,selectedFullId===o.id)).join('');
+}
+function openSheet(){renderSheet();$('#sheetBackdrop').classList.add('show');$('#formatSheet').classList.add('show');}
+function closeSheet(){ $('#sheetBackdrop').classList.remove('show');$('#formatSheet').classList.remove('show'); }
+function fillDownloads(){
+  $('#downloadsList').innerHTML=downloads.map(item=>`<div class="fileItem"><div class="thumb ${item.class}">${item.type==='audio'?icons.audio:icons.video}</div><div class="fileText"><h3>${item.title}</h3><div class="meta"><span class="pill">${item.type==='audio'?'♪':'▶'} ${item.time}</span><span class="pill">${item.size}</span></div></div><button class="moreBtn" aria-label="Mais opções"><svg viewBox="0 0 24 24"><path d="M12 5v.01M12 12v.01M12 19v.01"/></svg></button></div>`).join('');
+}
+renderFormats();renderSheet();renderFullFormats();fillDownloads();
+$$('.nav button').forEach(b=>b.onclick=()=>screen(b.dataset.screen));
+$$('#formatRow .formatCard').forEach(card=>card.onclick=()=>{state.format=card.dataset.format; if(state.format==='MP3'&&!chipSets.MP3.includes(state.quality)) state.quality='192 kbps'; if(state.format==='MP4'&&!chipSets.MP4.includes(state.quality)) state.quality='720p'; renderFormats(); renderSheet();});
+$('#openSheetBtn').onclick=openSheet;$('#sheetBackdrop').onclick=closeSheet;$('#confirmSheet').onclick=()=>{closeSheet();toast('Download simulado iniciado.');screen('library')};
+$('#confirmFormatPage').onclick=()=>{screen('home');toast('Formato selecionado e download simulado.');};
+$('#moreFormatsTrigger').onclick=()=>{closeSheet();screen('formats')};
+$('#backFormats').onclick=()=>screen('home');
+$('#exampleBtn').onclick=()=>{$('#urlInput').value='Nexus Mix • Exemplo';toast('Exemplo aplicado.');};
+$('#pasteBtn').onclick=async()=>{try{const txt=await navigator.clipboard.readText();$('#urlInput').value=txt||'Conteúdo copiado';toast('Conteúdo colado.');}catch{toast('Não foi possível acessar a área de transferência.');}};
+$('#settingsBtn').onclick=()=>screen('settings'); $('#searchBtn').onclick=()=>toast('Busca visual em breve.');
+$('#bgSwitch').onclick=()=>{state.dynamicBg=!state.dynamicBg;$('#bgSwitch').classList.toggle('on',state.dynamicBg);document.querySelector('.bg').classList.toggle('hidden',!state.dynamicBg);toast(state.dynamicBg?'Fundo dinâmico ativado.':'Fundo dinâmico desativado.');};
+document.addEventListener('click',e=>{
+  const s=e.target.closest('#quickAudio .option, #quickVideo .option');
+  if(s){selectedSheetId=s.dataset.option;renderSheet();return}
+  const f=e.target.closest('#formats-audio .option, #formats-video .option');
+  if(f){selectedFullId=f.dataset.option;renderFullFormats();return}
+});
+</script>
+</body>
+</html>
